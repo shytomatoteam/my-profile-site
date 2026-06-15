@@ -1,0 +1,264 @@
+/* Custom Styles for Profile Site */
+
+/* Smooth Scroll Behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Typing Cursor Animation */
+@keyframes typing-blink {
+  0%, 50% {
+    border-right: 2px solid #6366f1;
+  }
+  51%, 100% {
+    border-right: 2px solid transparent;
+  }
+}
+
+.typing-cursor {
+  border-right: 2px solid #6366f1;
+  animation: typing-blink 1s infinite;
+  padding-right: 2px;
+}
+
+/* Reveal on Scroll Animation */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Navbar Scroll Effect */
+#navbar {
+  background: transparent;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#navbar.navbar-scrolled {
+  background-color: rgba(17, 24, 39, 0.8);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 20px rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba(31, 41, 55, 0.5);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0f1e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6366f1;
+}
+
+/* Mobile Menu Animation */
+#mobile-menu {
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, #6366f1, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Active Navigation Link */
+.nav-link.active {
+  color: #818cf8;
+  position: relative;
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #6366f1, #06b6d4);
+  border-radius: 1px;
+}
+
+/* Project Card Glow Effect */
+article:hover {
+  box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.1);
+}
+
+/* Button Hover Effects */
+a[class*="bg-indigo"] {
+  transition: all 0.3s ease;
+}
+
+a[class*="bg-indigo"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(99, 102, 241, 0.2);
+}
+
+/* Border Glow on Hover */
+article:hover {
+  border-color: rgba(99, 102, 241, 0.5);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.1);
+}
+
+/* Text Link Underline Animation */
+a {
+  position: relative;
+}
+
+/* Hero Section Animations */
+#hero h1 {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+#hero h2 {
+  animation: fadeInUp 0.8s ease-out 0.1s both;
+}
+
+#hero p {
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+#hero .flex {
+  animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Decorative Circle Animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.hidden.lg\:flex {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Smooth Link Scroll */
+a[href^="#"] {
+  scroll-behavior: smooth;
+}
+
+/* Section Background Transition */
+section {
+  transition: background-color 0.3s ease;
+}
+
+/* Mobile Menu Link Close Animation */
+.mobile-menu-link {
+  transition: color 0.2s ease;
+}
+
+/* Responsive Typography */
+@media (max-width: 640px) {
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  h2 {
+    font-size: 1.875rem;
+  }
+}
+
+/* Accessibility: Focus Visible */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
+/* Dark Mode Consistency */
+body {
+  background-color: #0a0f1e;
+  color: #f9fafb;
+}
+
+/* Ensure Text Contrast */
+section {
+  background-color: transparent;
+}
+
+#projects {
+  background-color: rgba(17, 24, 39, 0.3);
+}
+
+/* Avatar Ring Animation */
+.w-48.h-48 {
+  transition: all 0.3s ease;
+}
+
+.w-48.h-48:hover {
+  border-color: #818cf8;
+  box-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+}
+
+/* Code Block Style */
+.font-mono {
+  letter-spacing: 0.025em;
+}
+
+/* Stat Card Hover */
+.grid > div {
+  transition: all 0.3s ease;
+}
+
+.grid > div:hover {
+  border-color: #6366f1;
+  transform: translateY(-4px);
+}
+
+/* Smooth Footer Transition */
+footer {
+  transition: background-color 0.3s ease;
+}
+
+/* Print Styles */
+@media print {
+  #navbar,
+  footer {
+    display: none;
+  }
+
+  section {
+    page-break-inside: avoid;
+  }
+}

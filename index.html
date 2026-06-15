@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>뿌뿌핑 - 개발자 포트폴리오</title>
+
+  <!-- Google Fonts: Noto Sans KR, JetBrains Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Noto Sans KR', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              primary: '#6366f1',
+              secondary: '#06b6d4',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#0a0f1e] text-gray-50">
+
+  <!-- Navigation Bar -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <div class="flex-shrink-0">
+          <a href="#hero" class="text-xl font-bold font-mono">
+            뿌뿌핑<span class="text-indigo-500">.</span>dev
+          </a>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#about" class="nav-link text-gray-400 hover:text-indigo-400 transition-colors">소개</a>
+          <a href="#projects" class="nav-link text-gray-400 hover:text-indigo-400 transition-colors">프로젝트</a>
+          <a href="#contact" class="nav-link text-gray-400 hover:text-indigo-400 transition-colors">연락처</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden flex flex-col space-y-1.5 focus:outline-none" aria-label="메뉴">
+          <span class="block w-6 h-0.5 bg-gray-400 transition-all duration-300"></span>
+          <span class="block w-6 h-0.5 bg-gray-400 transition-all duration-300"></span>
+          <span class="block w-6 h-0.5 bg-gray-400 transition-all duration-300"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden absolute top-16 left-0 right-0 bg-gray-900/95 backdrop-blur-sm border-b border-gray-800">
+      <div class="px-4 py-4 space-y-3">
+        <a href="#about" class="block text-gray-300 hover:text-indigo-400 py-2 transition-colors mobile-menu-link">소개</a>
+        <a href="#projects" class="block text-gray-300 hover:text-indigo-400 py-2 transition-colors mobile-menu-link">프로젝트</a>
+        <a href="#contact" class="block text-gray-300 hover:text-indigo-400 py-2 transition-colors mobile-menu-link">연락처</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
+    <!-- Background Grid -->
+    <div class="absolute inset-0 -z-10 opacity-20" style="background-image: radial-gradient(circle, #1f2937 1px, transparent 1px); background-size: 32px 32px;"></div>
+
+    <!-- Gradient Background -->
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-indigo-950/20 to-[#0a0f1e]"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <!-- Left Content -->
+        <div class="text-center lg:text-left">
+          <div class="mb-4">
+            <span class="text-cyan-400 font-mono text-sm inline-block">안녕하세요 👋</span>
+          </div>
+
+          <h1 class="text-5xl lg:text-6xl font-bold mb-4 relative inline-block">
+            뿌뿌핑
+            <div class="absolute -bottom-2 left-0 w-32 h-1 bg-gradient-to-r from-indigo-500 to-cyan-400 rounded-full"></div>
+          </h1>
+
+          <h2 class="text-2xl lg:text-3xl text-gray-300 mb-6 mt-8">
+            <span class="typing-cursor">9년차 백엔드 개발자</span>
+          </h2>
+
+          <p class="text-lg text-gray-400 mb-8 leading-relaxed max-w-lg">
+            안녕하세요. 뿌뿌핑입니다. 9년차 백엔드 개발자이며, 확장 가능한 시스템 설계와 성능 최적화에 전문성을 가지고 있습니다.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+            <a href="#projects" class="px-8 py-3 bg-indigo-500 text-white font-semibold rounded-lg hover:bg-indigo-600 transition-colors">
+              프로젝트 보기
+            </a>
+            <a href="#contact" class="px-8 py-3 border border-indigo-500 text-indigo-400 font-semibold rounded-lg hover:bg-indigo-500/10 transition-colors">
+              연락하기
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Decoration - Tech Design -->
+        <div class="hidden lg:flex items-center justify-center">
+          <div class="relative w-96 h-96">
+            <!-- Gradient Background -->
+            <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/20 to-cyan-400/20 rounded-3xl blur-3xl"></div>
+
+            <!-- Tech Pattern Elements -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <!-- Outer Ring -->
+              <div class="absolute w-80 h-80 border-2 border-indigo-500/40 rounded-full"></div>
+
+              <!-- Code Block Style -->
+              <div class="absolute top-12 right-8 bg-gray-900/40 border border-cyan-400/30 rounded-lg p-3 backdrop-blur-sm text-xs font-mono text-cyan-400/60 max-w-xs">
+                <div>&lt;developer /&gt;</div>
+                <div>const skills = [...]</div>
+              </div>
+
+              <!-- Grid Pattern -->
+              <div class="absolute bottom-12 left-8 w-20 h-20 bg-gradient-to-br from-indigo-500/10 to-cyan-400/10 rounded-lg border border-indigo-500/20" style="background-image: linear-gradient(0deg, transparent 24%, rgba(99, 102, 241, .05) 25%, rgba(99, 102, 241, .05) 26%, transparent 27%, transparent 74%, rgba(99, 102, 241, .05) 75%, rgba(99, 102, 241, .05) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(99, 102, 241, .05) 25%, rgba(99, 102, 241, .05) 26%, transparent 27%, transparent 74%, rgba(99, 102, 241, .05) 75%, rgba(99, 102, 241, .05) 76%, transparent 77%, transparent); background-size: 20px 20px;"></div>
+
+              <!-- Center Dots -->
+              <div class="flex gap-3 items-center justify-center">
+                <div class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></div>
+                <div class="w-3 h-3 rounded-full bg-cyan-400 animate-pulse" style="animation-delay: 0.2s"></div>
+                <div class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse" style="animation-delay: 0.4s"></div>
+              </div>
+
+              <!-- Side Accents -->
+              <div class="absolute top-20 left-12 w-1 h-12 bg-gradient-to-b from-indigo-500/50 to-transparent rounded-full"></div>
+              <div class="absolute bottom-20 right-12 w-1 h-12 bg-gradient-to-b from-cyan-400/50 to-transparent rounded-full"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 lg:py-32 reveal-on-scroll">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl lg:text-5xl font-bold mb-4">저에 대해</h2>
+        <div class="w-16 h-1 bg-gradient-to-r from-indigo-500 to-cyan-400 mx-auto rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <!-- Avatar -->
+        <div class="flex justify-center lg:justify-start">
+          <div class="relative">
+            <div class="w-48 h-48 rounded-full border-4 border-indigo-500/50 overflow-hidden shadow-2xl shadow-indigo-500/20">
+              <img src="avatar.png" alt="프로필 사진" class="w-full h-full object-cover">
+            </div>
+            <div class="absolute -bottom-2 -right-2 px-4 py-2 bg-cyan-400 text-gray-900 font-bold rounded-lg text-sm">
+              9년
+            </div>
+          </div>
+        </div>
+
+        <!-- Text Content -->
+        <div>
+          <h3 class="text-2xl font-bold mb-4 flex items-center">
+            <span class="w-1 h-8 bg-indigo-500 rounded mr-4"></span>
+            백엔드 개발자
+          </h3>
+
+          <p class="text-gray-400 leading-relaxed mb-8">
+            저는 9년간 백엔드 개발 분야에서 다양한 프로젝트를 진행해왔습니다.
+            확장 가능한 아키텍처 설계, 데이터베이스 최적화, 마이크로서비스 구축 등에 깊은 경험을 가지고 있으며,
+            항상 더 나은 코드와 시스템을 만들기 위해 노력하고 있습니다.
+          </p>
+
+          <!-- Tech Stack -->
+          <div class="mb-8">
+            <h4 class="text-sm font-semibold text-gray-300 mb-4 uppercase tracking-wider">기술 스택</h4>
+            <div class="flex flex-wrap gap-3">
+              <span class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-full text-sm text-cyan-400 font-mono">Java</span>
+              <span class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-full text-sm text-cyan-400 font-mono">Spring Boot</span>
+              <span class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-full text-sm text-cyan-400 font-mono">PostgreSQL</span>
+              <span class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-full text-sm text-cyan-400 font-mono">Redis</span>
+              <span class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-full text-sm text-cyan-400 font-mono">Docker</span>
+              <span class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-full text-sm text-cyan-400 font-mono">Kubernetes</span>
+              <span class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-full text-sm text-cyan-400 font-mono">Kafka</span>
+              <span class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-full text-sm text-cyan-400 font-mono">gRPC</span>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-gray-900 border border-gray-800 rounded-lg p-4">
+              <div class="text-3xl font-bold text-indigo-400">9+</div>
+              <div class="text-sm text-gray-400 mt-1">경력 (년)</div>
+            </div>
+            <div class="bg-gray-900 border border-gray-800 rounded-lg p-4">
+              <div class="text-3xl font-bold text-indigo-400">50+</div>
+              <div class="text-sm text-gray-400 mt-1">프로젝트</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-20 lg:py-32 bg-gray-900/50 reveal-on-scroll">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl lg:text-5xl font-bold mb-4">주요 프로젝트</h2>
+        <div class="w-16 h-1 bg-gradient-to-r from-indigo-500 to-cyan-400 mx-auto rounded-full"></div>
+        <p class="text-gray-400 mt-4">다양한 백엔드 시스템 개발 경험</p>
+      </div>
+
+      <!-- Project Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Project 1 -->
+        <article class="group bg-gray-900 border border-gray-800 rounded-xl p-6 transition-all duration-300 hover:border-indigo-500/50 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10">
+          <div class="mb-4">
+            <span class="inline-block px-3 py-1 bg-indigo-500/20 text-indigo-300 text-xs font-semibold rounded-full">Backend</span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">API Gateway 시스템</h3>
+          <p class="text-gray-400 text-sm mb-4">
+            마이크로서비스 환경에서의 중앙 집중식 API 게이트웨이 개발.
+            요청 라우팅, 인증, 레이트 리미팅 기능 구현.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="text-xs px-2 py-1 bg-gray-800 text-cyan-400 rounded font-mono">Spring Boot</span>
+            <span class="text-xs px-2 py-1 bg-gray-800 text-cyan-400 rounded font-mono">Redis</span>
+            <span class="text-xs px-2 py-1 bg-gray-800 text-cyan-400 rounded font-mono">JWT</span>
+          </div>
+          <div class="pt-4 border-t border-gray-800 flex gap-4">
+            <a href="#" class="text-indigo-400 hover:text-indigo-300 text-sm font-semibold flex items-center gap-1">
+              GitHub <span>→</span>
+            </a>
+            <a href="#" class="text-cyan-400 hover:text-cyan-300 text-sm font-semibold flex items-center gap-1">
+              Demo <span>→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="group bg-gray-900 border border-gray-800 rounded-xl p-6 transition-all duration-300 hover:border-indigo-500/50 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10">
+          <div class="mb-4">
+            <span class="inline-block px-3 py-1 bg-cyan-500/20 text-cyan-300 text-xs font-semibold rounded-full">Data Pipeline</span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">실시간 데이터 파이프라인</h3>
+          <p class="text-gray-400 text-sm mb-4">
+            Kafka 기반 대규모 실시간 데이터 처리 시스템.
+            수십만 TPS 이상의 메시지 처리 및 분석 기능 개발.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="text-xs px-2 py-1 bg-gray-800 text-cyan-400 rounded font-mono">Kafka</span>
+            <span class="text-xs px-2 py-1 bg-gray-800 text-cyan-400 rounded font-mono">PostgreSQL</span>
+            <span class="text-xs px-2 py-1 bg-gray-800 text-cyan-400 rounded font-mono">Java</span>
+          </div>
+          <div class="pt-4 border-t border-gray-800 flex gap-4">
+            <a href="#" class="text-indigo-400 hover:text-indigo-300 text-sm font-semibold flex items-center gap-1">
+              GitHub <span>→</span>
+            </a>
+            <a href="#" class="text-cyan-400 hover:text-cyan-300 text-sm font-semibold flex items-center gap-1">
+              Blog <span>→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="group bg-gray-900 border border-gray-800 rounded-xl p-6 transition-all duration-300 hover:border-indigo-500/50 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10">
+          <div class="mb-4">
+            <span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-300 text-xs font-semibold rounded-full">Infrastructure</span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">마이크로서비스 플랫폼</h3>
+          <p class="text-gray-400 text-sm mb-4">
+            Kubernetes 위에서 구동되는 분산 마이크로서비스 아키텍처.
+            서비스 메시 통합, 자동 스케일링, 자가 치유 메커니즘.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="text-xs px-2 py-1 bg-gray-800 text-cyan-400 rounded font-mono">Kubernetes</span>
+            <span class="text-xs px-2 py-1 bg-gray-800 text-cyan-400 rounded font-mono">gRPC</span>
+            <span class="text-xs px-2 py-1 bg-gray-800 text-cyan-400 rounded font-mono">Docker</span>
+          </div>
+          <div class="pt-4 border-t border-gray-800 flex gap-4">
+            <a href="#" class="text-indigo-400 hover:text-indigo-300 text-sm font-semibold flex items-center gap-1">
+              GitHub <span>→</span>
+            </a>
+            <a href="#" class="text-cyan-400 hover:text-cyan-300 text-sm font-semibold flex items-center gap-1">
+              Docs <span>→</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 lg:py-32 reveal-on-scroll">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h2 class="text-4xl lg:text-5xl font-bold mb-4">함께 일해요</h2>
+        <div class="w-16 h-1 bg-gradient-to-r from-indigo-500 to-cyan-400 mx-auto rounded-full mb-8"></div>
+
+        <p class="text-xl text-gray-400 mb-12">
+          프로젝트나 협업 제안, 기술 상담이 필요하신가요?<br>
+          언제든지 연락주세요.
+        </p>
+
+        <!-- Email CTA -->
+        <a href="mailto:email@email.com" class="inline-block text-3xl font-bold text-indigo-400 hover:text-indigo-300 transition-colors mb-12 break-all">
+          email@email.com
+        </a>
+
+        <!-- Social Links -->
+        <div class="flex justify-center gap-6 mb-12">
+          <a href="#" class="w-12 h-12 rounded-full border-2 border-gray-700 flex items-center justify-center hover:border-indigo-500 hover:bg-indigo-500/10 transition-all">
+            <span class="text-gray-400 hover:text-indigo-400">Gh</span>
+          </a>
+          <a href="#" class="w-12 h-12 rounded-full border-2 border-gray-700 flex items-center justify-center hover:border-indigo-500 hover:bg-indigo-500/10 transition-all">
+            <span class="text-gray-400 hover:text-indigo-400">Li</span>
+          </a>
+          <a href="#" class="w-12 h-12 rounded-full border-2 border-gray-700 flex items-center justify-center hover:border-indigo-500 hover:bg-indigo-500/10 transition-all">
+            <span class="text-gray-400 hover:text-indigo-400">Tw</span>
+          </a>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="bg-gray-900 border border-gray-800 rounded-xl p-8">
+          <h3 class="font-semibold text-white mb-6">연락 정보</h3>
+          <div class="space-y-4 text-gray-400">
+            <p>📧 email@email.com</p>
+            <p>📍 Seoul, South Korea</p>
+            <p>💼 9년차 백엔드 개발자</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-800 bg-gray-900/50 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+        <p class="text-gray-500 text-sm">
+          © 2026 뿌뿌뿌핑. All rights reserved.
+        </p>
+        <a href="#hero" class="text-gray-400 hover:text-indigo-400 transition-colors text-sm font-semibold">
+          맨 위로 ↑
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
